@@ -1,7 +1,8 @@
 from database import Base, SessionLocal, engine
 import models
 from fastapi import FastAPI, Depends, HTTPException
-from router import auth, candidate, company, experience, skill, candidate_skills, job_skills, job, education, job_alerts, saved_jobs
+from router import auth, candidate, company, experience, skill, candidate_skills, job_skills, job, education, job_alerts, saved_jobs, resume
+
 
 
 models.Base.metadata.create_all(bind=engine)
@@ -18,3 +19,4 @@ app.include_router(job.router)
 app.include_router(education.router)
 app.include_router(job_alerts.router)
 app.include_router(saved_jobs.router)
+app.include_router(resume.router)
